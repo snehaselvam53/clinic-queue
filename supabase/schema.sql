@@ -34,6 +34,10 @@ alter table doctors  enable row level security;
 alter table profiles enable row level security;
 alter table patients enable row level security;
 revoke all on doctors, profiles, patients from anon;
+-- Signed-in users may read; row-level security decides which rows they get.
+-- There is no insert/update/delete grant: all changes go through the functions below.
+grant usage on schema public to anon, authenticated;
+grant select on doctors, profiles, patients to authenticated;
 
 -- Helpers: who is asking?
 create function my_role() returns text
@@ -106,12 +110,14 @@ end $$;
 revoke execute on function my_role(), my_doctor_id(), register_patient(text,int,text,uuid), call_next(), mark_done() from public, anon;
 grant  execute on function my_role(), my_doctor_id(), register_patient(text,int,text,uuid), call_next(), mark_done() to authenticated;
 
--- Public waiting-room screen. This view has queue numbers only: no name, age or mobile.
--- Signed-out people may read the view, and nothing else.
+-- Public waiting-room screen. This view has doctor names and queue numbers only:
+-- no patient name, age or mobile. Signed-out people may read the view, and nothing else.
+-- Every doctor appears, even with nobody waiting (queue_label is empty then).
 create view display_queue as
 select d.id as doctor_id, d.name as doctor_name, p.queue_label, p.queue_no, p.status
-from patients p join doctors d on d.id = p.doctor_id
-where p.queue_date = (now() at time zone 'Asia/Kolkata')::date
+from doctors d
+left join patients p on p.doctor_id = d.id
+  and p.queue_date = (now() at time zone 'Asia/Kolkata')::date
   and p.status in ('waiting', 'called');
 grant select on display_queue to anon, authenticated;
 
