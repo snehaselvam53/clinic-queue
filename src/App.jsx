@@ -1,23 +1,28 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import Login from './Login.jsx'
+import Desk from './Desk.jsx'
+import Doctor from './Doctor.jsx'
+import Display from './Display.jsx'
 
-// Shell for a signed-in person. The Desk and Doctor screens replace the placeholders next.
-function Shell({ title, onSignOut, children }) {
+function Shell({ title, onSignOut, extra, children }) {
   return (
     <>
       <header className="bar">
         <strong>{title}</strong>
-        <button className="ghost" onClick={onSignOut}>Sign out</button>
+        <span className="bar-right">
+          {extra}
+          <button className="ghost" onClick={onSignOut}>Sign out</button>
+        </span>
       </header>
       <main className="page">{children}</main>
     </>
   )
 }
 
-export default function App() {
+function Staff() {
   const [session, setSession] = useState(null)
-  const [role, setRole] = useState(null) // null = still loading, 'none' = signed in but no role
+  const [role, setRole] = useState(null) // null = loading, 'none' = signed in without a role
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -43,13 +48,23 @@ export default function App() {
   if (role === null) return <p className="page">Loading…</p>
 
   if (role === 'desk')
-    return <Shell title="Front desk" onSignOut={signOut}><p>Patient registration comes next.</p></Shell>
+    return (
+      <Shell title="Front desk" onSignOut={signOut}
+        extra={<a href="/display" target="_blank" rel="noreferrer">Waiting-room screen</a>}>
+        <Desk />
+      </Shell>
+    )
   if (role === 'doctor')
-    return <Shell title="Doctor" onSignOut={signOut}><p>Your queue comes next.</p></Shell>
+    return <Shell title="Doctor" onSignOut={signOut}><Doctor userId={session.user.id} /></Shell>
 
   return (
     <Shell title="No access" onSignOut={signOut}>
       <p>This account has no role yet. Ask the clinic admin to add it.</p>
     </Shell>
   )
+}
+
+// /display is public (no sign-in); everything else is for signed-in staff.
+export default function App() {
+  return window.location.pathname.startsWith('/display') ? <Display /> : <Staff />
 }
