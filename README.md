@@ -20,7 +20,20 @@ Stack: React (Vite), Supabase (PostgreSQL, sign-in, row-level security), Vercel.
 | Doctor 1 (Dr. Ravi) | doctor1@test.com | DoctorTest#2026 |
 | Doctor 2 (Dr. Meena) | doctor2@test.com | DoctorTest#2026 |
 
-## Status
+## Screens
 
-Done: sign-in with two roles, database rules.
-Not finished yet: patient registration screen, doctor queue, public display, today's list.
+- `/` sign in. The front desk and the doctors each see their own screen.
+- Front desk: register a patient (the database issues the queue number), counts, today's list with times.
+- Doctor: sees only their own queue, Call next, Done, today's list with times.
+- `/display`: public waiting-room screen. Numbers only, updates every 3 seconds, English and Tamil.
+
+## Security in short
+
+- Queue numbers are issued inside the database (`register_patient`) with a lock and a unique key, so two desks never get the same number.
+- Patients can be read only by the front desk and by their own doctor (row-level security). Signed-out visitors cannot read the table.
+- The public screen reads the `display_queue` view, which has no name, age or mobile.
+- Doctors call patients through `call_next()`, which uses the doctor id from the login, so one doctor cannot call another's patient.
+
+## Not finished
+
+Stretch goals: browser voice announcement, QR self check-in, patients per doctor per hour.
