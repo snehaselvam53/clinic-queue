@@ -4,15 +4,20 @@ import Login from './Login.jsx'
 import Desk from './Desk.jsx'
 import Doctor from './Doctor.jsx'
 import Display from './Display.jsx'
+import { Logo, Icon } from './art.jsx'
 
 function Shell({ title, onSignOut, extra, children }) {
   return (
     <>
       <header className="bar">
-        <strong>{title}</strong>
+        <span className="bar-left">
+          <Logo size={34} />
+          <strong className="bar-name">Clinic Queue</strong>
+          <span className="role-chip">{title}</span>
+        </span>
         <span className="bar-right">
           {extra}
-          <button className="ghost" onClick={onSignOut}>Sign out</button>
+          <button className="ghost" onClick={onSignOut}><Icon name="logout" size={18} /> Sign out</button>
         </span>
       </header>
       <main className="page">{children}</main>
@@ -50,7 +55,7 @@ function Staff() {
   if (role === 'desk')
     return (
       <Shell title="Front desk" onSignOut={signOut}
-        extra={<a href="/display" target="_blank" rel="noreferrer">Waiting-room screen</a>}>
+        extra={<a className="pill-link" href="/display" target="_blank" rel="noreferrer"><Icon name="monitor" size={18} /> Waiting-room screen</a>}>
         <Desk />
       </Shell>
     )
