@@ -17,13 +17,13 @@ export function Stats({ items }) {
 }
 
 // Today's patients with the time of each step. Pass `doctors` to show a Doctor column (front desk).
-export default function TodayList({ patients, doctors }) {
+export default function TodayList({ patients, doctors, empty = 'No patients registered today.' }) {
   const doctorName = (id) => doctors?.find((d) => d.id === id)?.name ?? ''
   return (
     <section className="card">
       <h2><Icon name="list" /> Today's patients</h2>
       {patients.length === 0 ? (
-        <p className="muted">No patients registered today.</p>
+        <p className="muted">{empty}</p>
       ) : (
         <div className="scroll">
           <table>
