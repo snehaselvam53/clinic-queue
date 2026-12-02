@@ -9,7 +9,6 @@ https://clinic-queue-pkc8.vercel.app/
 ## Tech Stack
 - React
 - Vite
-- JavaScript
 - Supabase
 - PostgreSQL
 - Vercel
