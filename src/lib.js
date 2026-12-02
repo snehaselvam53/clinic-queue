@@ -10,3 +10,14 @@ export const fmtTime = (ts) =>
     : '—'
 
 export const STATUS = { waiting: 'Waiting', called: 'With doctor', done: 'Done' }
+
+export const greeting = () => {
+  const h = Number(new Date().toLocaleString('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }))
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'
+}
+
+export const longDate = () =>
+  new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' })
+
+export const initials = (name = '') =>
+  name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('')
