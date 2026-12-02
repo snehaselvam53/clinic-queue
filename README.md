@@ -1,9 +1,19 @@
-# CareWell
+# CareWell - Clinic Queue Management System
 
 A small CareWell system. The front desk registers patients and the system issues the queue number.
 Each doctor calls their own next patient. A public waiting-room screen shows numbers only.
 
-Stack: React (Vite), Supabase (PostgreSQL, sign-in, row-level security), Vercel.
+## Live Demo
+https://clinic-queue-pkc8.vercel.app/
+
+## Tech Stack
+- React
+- Vite
+- JavaScript
+- Supabase
+- PostgreSQL
+- Vercel
+- Git and GitHub
 
 ## Run it
 
@@ -32,8 +42,9 @@ Stack: React (Vite), Supabase (PostgreSQL, sign-in, row-level security), Vercel.
 - Queue numbers are issued inside the database (`register_patient`) with a lock and a unique key, so two desks never get the same number.
 - Patients can be read only by the front desk and by their own doctor (row-level security). Signed-out visitors cannot read the table.
 - The public screen reads the `display_queue` view, which has no name, age or mobile.
-- Doctors call patients through `call_next()`, which uses the doctor id from the login, so one doctor cannot call another's patient.
+- Doctors call patients through `call_next()`, which uses the doctor id from the login, so one doctor cannot call another's patient.o
 
-## Not finished
+### Additional Features
 
-Stretch goals: browser voice announcement and QR self check-in.
+- QR-based patient self check-in
+- Voice announcements for queue numbers
