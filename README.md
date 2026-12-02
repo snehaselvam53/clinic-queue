@@ -22,10 +22,10 @@ Stack: React (Vite), Supabase (PostgreSQL, sign-in, row-level security), Vercel.
 
 ## Screens
 
-- `/` sign in. The front desk and the doctors each see their own screen.
-- Front desk: register a patient (the database issues the queue number), counts, today's list with times.
-- Doctor: sees only their own queue, Call next, Done, today's list with times.
-- `/display`: public waiting-room screen. Numbers only, updates every 3 seconds, English and Tamil.
+- `/` landing and sign-in. Anyone can see the live waiting-room board (numbers only); staff sign in on the right.
+- Front desk dashboard: counts, each doctor's queue, patients registered per hour, recent activity. Register a patient (the database issues the queue number) and print a token. Search and filter today's patients.
+- Doctor dashboard: Now seeing, Call next, Done, average consultation and wait, up-next list, today's patients. A doctor sees only their own queue.
+- `/display`: full-screen public waiting-room screen. Numbers only, updates every 3 seconds, English and Tamil.
 
 ## Security in short
 
@@ -36,4 +36,4 @@ Stack: React (Vite), Supabase (PostgreSQL, sign-in, row-level security), Vercel.
 
 ## Not finished
 
-Stretch goals: browser voice announcement, QR self check-in, patients per doctor per hour.
+Stretch goals: browser voice announcement and QR self check-in.
