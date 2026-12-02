@@ -84,72 +84,78 @@ export default function Landing() {
       </section>
 
       <section className="land-right">
-       
-<div className="signin-card">
-  {view === 'choose' ? (
-    <>
-      <h2 className="signin-title">Welcome to CareWell</h2>
-      <p className="sub">Choose how you would like to continue.</p>
+        <div className="signin-card">
+          {view === 'choose' ? (
+            <>
+              <h2 className="signin-title">Welcome to CareWell</h2>
+              <p className="sub">Choose how you would like to continue.</p>
 
-      <div style={{ display: 'grid', gap: '1rem' }}>
-        <button type="button" onClick={() => setView('qr')}>
-          <Icon name="qr-code" size={22} />
-          Patient Check-in →
-        </button>
+              <div style={{ display: 'grid', gap: '1rem' }}>
+                <button type="button" onClick={() => setView('qr')}>
+                  <Icon name="qr-code" size={22} />
+                  Patient Check-in →
+                </button>
 
-        <button type="button" className="ghost" onClick={() => setView('staff')}>
-          <Icon name="stethoscope" size={22} />
-          Staff Sign In →
-        </button>
-      </div>
-    </>
-  ) : view === 'qr' ? (
-    <div style={{ textAlign: 'center' }}>
-      <button className="ghost sm" onClick={() => setView('choose')}>
-        <Icon name="arrow-left" size={16} /> Back
-      </button>
+                <button type="button" className="ghost" onClick={() => setView('staff')}>
+                  <Icon name="stethoscope" size={22} />
+                  Staff Sign In →
+                </button>
+              </div>
+            </>
+          ) : view === 'qr' ? (
+            <div style={{ textAlign: 'center' }}>
+              <button className="ghost sm" onClick={() => setView('choose')}>
+                <Icon name="arrow-left" size={16} /> Back
+              </button>
 
-      <h2 className="signin-title" style={{ marginTop: '20px' }}>Patient Check-in</h2>
-      <p className="sub">Scan this QR code using your mobile camera.</p>
+              <h2 className="signin-title" style={{ marginTop: '20px' }}>Patient Check-in</h2>
+              <p className="sub">Scan this QR code using your mobile camera.</p>
 
-      <img
-        src={`https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent('https://clinic-queue-pkc8.vercel.app/check-in')}`}
-        alt="Patient Check-in QR Code"
-        style={{ width: '230px', height: '230px', margin: '20px auto', display: 'block' }}
-      />
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent('https://clinic-queue-pkc8.vercel.app/check-in')}`}
+                alt="Patient Check-in QR Code"
+                style={{ width: '230px', height: '230px', margin: '20px auto', display: 'block' }}
+              />
 
-      <p className="muted">Scan to open the patient registration form.</p>
-    </div>
-  ) : (
-    <>
-      <button type="button" className="ghost sm" onClick={() => setView('choose')}>
-        <Icon name="arrow-left" size={16} /> Back
-      </button>
+              <p className="muted">Scan to open the patient registration form.</p>
 
-      <h2 className="signin-title" style={{ marginTop: '20px' }}>Staff sign in</h2>
-      <p className="sub">For the front desk and doctors. Patients do not need to sign in.</p>
+              <button
+                type="button"
+                onClick={() => window.location.assign('/check-in')}
+                style={{ width: '100%', marginTop: '16px' }}
+              >
+                <Icon name="user-plus" size={20} /> Register
+              </button>
+            </div>
+          ) : (
+            <>
+              <button type="button" className="ghost sm" onClick={() => setView('choose')}>
+                <Icon name="arrow-left" size={16} /> Back
+              </button>
 
-      <form onSubmit={signIn}>
-        <label>
-          Email
-          <input type="email" autoComplete="username" placeholder="you@clinic.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        </label>
-        <label>
-          Password
-          <span className="pw">
-            <input type={show ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-            <button type="button" className="ghost sm" onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
-          </span>
-        </label>
-        {error && <p className="error" role="alert">{error}</p>}
-        <button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-      </form>
+              <h2 className="signin-title" style={{ marginTop: '20px' }}>Staff sign in</h2>
+              <p className="sub">For the front desk and doctors. Patients do not need to sign in.</p>
 
-      <p className="muted help">Need an account? Ask the clinic admin.</p>
-    </>
-  )}
-</div>
+              <form onSubmit={signIn}>
+                <label>
+                  Email
+                  <input type="email" autoComplete="username" placeholder="you@clinic.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                </label>
+                <label>
+                  Password
+                  <span className="pw">
+                    <input type={show ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                    <button type="button" className="ghost sm" onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
+                  </span>
+                </label>
+                {error && <p className="error" role="alert">{error}</p>}
+                <button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+              </form>
 
+              <p className="muted help">Need an account? Ask the clinic admin.</p>
+            </>
+          )}
+        </div>
       </section>
     </div>
   )

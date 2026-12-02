@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
+import { Logo } from './art.jsx'
 
 export default function CheckIn() {
   const [doctors, setDoctors] = useState([])
@@ -91,7 +92,7 @@ export default function CheckIn() {
     <main className="checkin-page">
       <header className="checkin-header">
         <a href="/" className="checkin-brand">
-          <span className="checkin-brand-mark">C</span>
+          <Logo size={36} />
           <span>CareWell</span>
         </a>
         <span className="checkin-status">
