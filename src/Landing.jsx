@@ -41,7 +41,7 @@ export default function Landing() {
   return (
     <div className="land">
       <section className="land-left">
-        <div className="brand"><Logo size={40} /><span>Clinic Queue</span></div>
+        <div className="brand"><Logo size={40} /><span>CareWell</span></div>
 
         <div className="land-copy">
           <h1>Know your turn.<br />No more asking the desk.</h1>

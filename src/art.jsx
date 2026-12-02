@@ -92,7 +92,7 @@ export function ClinicScene() {
 export function Ticket({ label, doctor, time }) {
   return (
     <div className="ticket">
-      <p className="ticket-brand"><Logo size={22} /> Clinic Queue</p>
+      <p className="ticket-brand"><Logo size={22} /> CareWell</p>
       <p className="ticket-l">Your queue number</p>
       <p className="issued">{label}</p>
       <div className="cut" aria-hidden="true" />

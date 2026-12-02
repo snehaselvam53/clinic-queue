@@ -12,7 +12,7 @@ function Shell({ title, onSignOut, extra, children }) {
       <header className="bar">
         <span className="bar-left">
           <Logo size={34} />
-          <strong className="bar-name">Clinic Queue</strong>
+          <strong className="bar-name">CareWell</strong>
           <span className="role-chip">{title}</span>
         </span>
         <span className="bar-right">

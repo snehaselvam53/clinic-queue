@@ -1,6 +1,6 @@
-# Clinic Queue
+# CareWell
 
-A small clinic queue system. The front desk registers patients and the system issues the queue number.
+A small CareWell system. The front desk registers patients and the system issues the queue number.
 Each doctor calls their own next patient. A public waiting-room screen shows numbers only.
 
 Stack: React (Vite), Supabase (PostgreSQL, sign-in, row-level security), Vercel.
