@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
-import Login from './Login.jsx'
+import Landing from './Landing.jsx'
 import Desk from './Desk.jsx'
 import Doctor from './Doctor.jsx'
 import Display from './Display.jsx'
@@ -49,18 +49,11 @@ function Staff() {
   const signOut = () => supabase.auth.signOut()
 
   if (!ready) return <p className="page">Loading…</p>
-  if (!session) return <Login />
+  if (!session) return <Landing />
   if (role === null) return <p className="page">Loading…</p>
 
-  if (role === 'desk')
-    return (
-      <Shell title="Front desk" onSignOut={signOut}
-        extra={<a className="pill-link" href="/display" target="_blank" rel="noreferrer"><Icon name="monitor" size={18} /> Waiting-room screen</a>}>
-        <Desk />
-      </Shell>
-    )
-  if (role === 'doctor')
-    return <Shell title="Doctor" onSignOut={signOut}><Doctor userId={session.user.id} /></Shell>
+  if (role === 'desk') return <Desk email={session.user.email} onSignOut={signOut} />
+  if (role === 'doctor') return <Doctor userId={session.user.id} email={session.user.email} onSignOut={signOut} />
 
   return (
     <Shell title="No access" onSignOut={signOut}>
