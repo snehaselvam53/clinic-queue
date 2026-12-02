@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import { usePoll } from './usePoll'
-import { todayIST } from './lib'
+import { todayIST, fmtTime, greeting, longDate } from './lib'
 import TodayList, { Stats } from './TodayList'
+import { Avatar, Icon, Ticket } from './art.jsx'
 
 export default function Desk() {
   const [doctors, setDoctors] = useState([])
@@ -42,7 +43,11 @@ export default function Desk() {
     })
     setBusy(false)
     if (error) { setError(error.message); return }
-    setIssued({ label: data.queue_label, doctor: doctors.find((d) => d.id === data.doctor_id)?.name })
+    setIssued({
+      label: data.queue_label,
+      doctor: doctors.find((d) => d.id === data.doctor_id)?.name,
+      time: fmtTime(data.registered_at),
+    })
     setForm({ ...form, name: '', age: '', mobile: '' })
     load()
   }
@@ -51,11 +56,25 @@ export default function Desk() {
 
   return (
     <>
-      <Stats items={[['Waiting', count('waiting')], ['With doctor', count('called')], ['Done', count('done')], ['Today', patients.length]]} />
+      <section className="banner">
+        <div>
+          <p className="hello">{greeting()}</p>
+          <h1>Front desk</h1>
+          <p className="muted"><Icon name="calendar" size={16} /> {longDate()}</p>
+        </div>
+        <Avatar coat="#e8a33d" hair="#4a2c1a" skin="#c98f66" bg="#ffffff22" size={88} label="Front desk" />
+      </section>
+
+      <Stats items={[
+        ['Waiting', count('waiting'), 'clock', 'amber'],
+        ['With doctor', count('called'), 'steth', 'teal'],
+        ['Done', count('done'), 'check', 'green'],
+        ['Today', patients.length, 'users', 'grey'],
+      ]} />
 
       <div className="two">
         <section className="card">
-          <h2>Register a patient</h2>
+          <h2><Icon name="userplus" /> Register a patient</h2>
           <form onSubmit={register}>
             <label>Name
               <input value={form.name} onChange={set('name')} required maxLength={80} />
@@ -79,14 +98,14 @@ export default function Desk() {
         </section>
 
         <section className="card issued-card" aria-live="polite">
-          <h2>Queue number</h2>
+          <h2><Icon name="ticket" /> Queue number</h2>
           {issued ? (
             <>
-              <p className="issued">{issued.label}</p>
-              <p>Give this number to the patient. Doctor: <strong>{issued.doctor}</strong></p>
+              <Ticket {...issued} />
+              <button className="ghost print" onClick={() => window.print()}><Icon name="printer" size={18} /> Print token</button>
             </>
           ) : (
-            <p className="muted">The next number appears here after you register a patient.</p>
+            <p className="muted">The token appears here after you register a patient.</p>
           )}
         </section>
       </div>
