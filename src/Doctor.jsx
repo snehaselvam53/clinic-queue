@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import { usePoll } from './usePoll'
-import { todayIST } from './lib'
+import { todayIST, greeting, longDate, initials } from './lib'
 import TodayList, { Stats } from './TodayList'
+import { Avatar, Icon } from './art.jsx'
 
 export default function Doctor({ userId }) {
   const [me, setMe] = useState(null)
@@ -39,16 +40,31 @@ export default function Doctor({ userId }) {
 
   return (
     <>
-      {me && <p className="muted">{me.name} · queue {me.code}</p>}
-      <Stats items={[['Waiting', waiting.length], ['With you', current ? 1 : 0], ['Done', done.length]]} />
+      <section className="banner">
+        <div>
+          <p className="hello">{greeting()}</p>
+          <h1>{me ? me.name : 'Doctor'}</h1>
+          <p className="muted"><Icon name="calendar" size={16} /> {longDate()}{me && ` · queue ${me.code}`}</p>
+        </div>
+        <Avatar size={88} bg="#ffffff22" />
+      </section>
+
+      <Stats items={[
+        ['Waiting', waiting.length, 'clock', 'amber'],
+        ['With you', current ? 1 : 0, 'steth', 'teal'],
+        ['Done', done.length, 'check', 'green'],
+      ]} />
 
       <section className="card now-card">
-        <h2>Now seeing</h2>
+        <h2><Icon name="steth" /> Now seeing</h2>
         {current ? (
-          <>
+          <div className="now">
             <p className="issued">{current.queue_label}</p>
-            <p><strong>{current.name}</strong>, {current.age} · {current.mobile}</p>
-          </>
+            <div className="patient-cell big-patient">
+              <span className="avatar lg">{initials(current.name)}</span>
+              <span><strong>{current.name}</strong>, {current.age}<br /><span className="muted">{current.mobile}</span></span>
+            </div>
+          </div>
         ) : (
           <p className="muted">Nobody yet. Press Call next.</p>
         )}
@@ -60,12 +76,18 @@ export default function Doctor({ userId }) {
       </section>
 
       <section className="card">
-        <h2>Waiting</h2>
+        <h2><Icon name="clock" /> Waiting</h2>
         {waiting.length === 0 ? (
           <p className="muted">No one is waiting.</p>
         ) : (
-          <ul className="chips">
-            {waiting.map((p) => <li key={p.id}><strong>{p.queue_label}</strong> {p.name}</li>)}
+          <ul className="queue-list">
+            {waiting.map((p) => (
+              <li key={p.id}>
+                <span className="num">{p.queue_label}</span>
+                <span className="avatar">{initials(p.name)}</span>
+                <span>{p.name}, {p.age}</span>
+              </li>
+            ))}
           </ul>
         )}
       </section>
