@@ -1,9 +1,11 @@
+
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import Landing from './Landing.jsx'
 import Desk from './Desk.jsx'
 import Doctor from './Doctor.jsx'
 import Display from './Display.jsx'
+import CheckIn from './CheckIn.jsx'
 import { Logo, Icon } from './art.jsx'
 
 function Shell({ title, onSignOut, extra, children }) {
@@ -17,7 +19,9 @@ function Shell({ title, onSignOut, extra, children }) {
         </span>
         <span className="bar-right">
           {extra}
-          <button className="ghost" onClick={onSignOut}><Icon name="logout" size={18} /> Sign out</button>
+          <button className="ghost" onClick={onSignOut}>
+            <Icon name="logout" size={18} /> Sign out
+          </button>
         </span>
       </header>
       <main className="page">{children}</main>
@@ -27,7 +31,7 @@ function Shell({ title, onSignOut, extra, children }) {
 
 function Staff() {
   const [session, setSession] = useState(null)
-  const [role, setRole] = useState(null) // null = loading, 'none' = signed in without a role
+  const [role, setRole] = useState(null)
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -35,13 +39,17 @@ function Staff() {
       setSession(data.session)
       setReady(true)
     })
+
     const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s))
     return () => data.subscription.unsubscribe()
   }, [])
 
-  // The role comes from the profiles table. The database only returns the signed-in person's own row.
   useEffect(() => {
-    if (!session) { setRole(null); return }
+    if (!session) {
+      setRole(null)
+      return
+    }
+
     supabase.from('profiles').select('role').eq('id', session.user.id).maybeSingle()
       .then(({ data }) => setRole(data?.role ?? 'none'))
   }, [session])
@@ -62,7 +70,11 @@ function Staff() {
   )
 }
 
-// /display is public (no sign-in); everything else is for signed-in staff.
 export default function App() {
-  return window.location.pathname.startsWith('/display') ? <Display /> : <Staff />
+  const path = window.location.pathname
+
+  if (path.startsWith('/display')) return <Display />
+  if (path.startsWith('/check-in')) return <CheckIn />
+
+  return <Staff />
 }
