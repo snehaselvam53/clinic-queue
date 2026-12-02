@@ -1,10 +1,13 @@
-import { fmtTime, STATUS } from './lib'
+import { fmtTime, STATUS, initials } from './lib'
+import { Icon } from './art.jsx'
 
+// items: [label, value, icon, tone]
 export function Stats({ items }) {
   return (
     <div className="stats">
-      {items.map(([label, value]) => (
+      {items.map(([label, value, icon, tone]) => (
         <div className="stat" key={label}>
+          <span className={`stat-i ${tone ?? ''}`}><Icon name={icon} /></span>
           <span className="stat-n">{value}</span>
           <span className="stat-l">{label}</span>
         </div>
@@ -18,7 +21,7 @@ export default function TodayList({ patients, doctors }) {
   const doctorName = (id) => doctors?.find((d) => d.id === id)?.name ?? ''
   return (
     <section className="card">
-      <h2>Today's patients</h2>
+      <h2><Icon name="list" /> Today's patients</h2>
       {patients.length === 0 ? (
         <p className="muted">No patients registered today.</p>
       ) : (
@@ -34,8 +37,13 @@ export default function TodayList({ patients, doctors }) {
             <tbody>
               {patients.map((p) => (
                 <tr key={p.id}>
-                  <td><strong>{p.queue_label}</strong></td>
-                  <td>{p.name}, {p.age}</td>
+                  <td><span className="num">{p.queue_label}</span></td>
+                  <td>
+                    <span className="patient-cell">
+                      <span className="avatar">{initials(p.name)}</span>
+                      <span>{p.name}, {p.age}</span>
+                    </span>
+                  </td>
                   <td>{p.mobile}</td>
                   {doctors && <td>{doctorName(p.doctor_id)}</td>}
                   <td><span className={`pill ${p.status}`}>{STATUS[p.status]}</span></td>
