@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import { usePoll } from './usePoll'
-import { todayIST, fmtTime, fmtHM, fmtMins, mins, avg, hourOf, hourLabel } from './lib'
+import { todayIST, fmtTime, fmtHM, fmtMins, mins, avg, hourOf, hourLabel, greeting } from './lib'
 import TodayList from './TodayList'
 import Layout, { Kpi } from './Layout.jsx'
 import { Avatar, Icon, Ticket } from './art.jsx'
@@ -110,6 +110,12 @@ export default function Desk({ email, onSignOut }) {
 
       {tab === 'dash' && (
         <>
+          <section className="photo-banner">
+            <p className="hello">{greeting()}</p>
+            <h2>Today at Carewell</h2>
+            <p>{patients.length} registered · {waiting.length} waiting · {done.length} seen</p>
+          </section>
+
           <div className="kpis">
             <Kpi icon="clock" tone="amber" label="Waiting now" value={waiting.length} sub="across all queues" />
             <Kpi icon="steth" tone="teal" label="With doctors" value={called.length} sub={`${doctors.length} doctors`} />
@@ -207,6 +213,7 @@ export default function Desk({ email, onSignOut }) {
               </form>
             </section>
 
+            <div className="stack">
             <section className="card issued-card" aria-live="polite">
               <h2><Icon name="ticket" /> Queue token</h2>
               {issued ? (
@@ -218,6 +225,15 @@ export default function Desk({ email, onSignOut }) {
                 <p className="muted">The token appears here after you register a patient. The number is issued by the system.</p>
               )}
             </section>
+            <section className="card tips-card">
+              <h2><Icon name="heart" /> At the desk</h2>
+              <ul className="check-list small">
+                <li><Icon name="check" size={18} /><span>Ask for the name, age and a 10-digit mobile number.</span></li>
+                <li><Icon name="check" size={18} /><span>Choose the doctor the patient came to see.</span></li>
+                <li><Icon name="check" size={18} /><span>Hand over the printed token and point to the waiting-room screen.</span></li>
+              </ul>
+            </section>
+            </div>
           </div>
 
           <section className="card">
