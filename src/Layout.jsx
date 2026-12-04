@@ -22,7 +22,7 @@ export default function Layout({ nav, active, onNav, person, role, avatar, onSig
   return (
     <div className="app">
       <aside className="side">
-        <div className="brand"><Logo size={36} /><span>Clinic Queue</span></div>
+        <a className="brand" href="/"><Logo size={36} /><span>Carewell</span></a>
         <nav className="nav" aria-label="Main">
           {nav.map((n) => (
             <button key={n.id} aria-current={active === n.id ? 'page' : undefined} onClick={() => onNav(n.id)}>

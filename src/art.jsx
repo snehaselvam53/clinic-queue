@@ -26,6 +26,11 @@ const PATHS = {
   search: <><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></>,
   arrow: <><path d="M5 12h14M13 6l6 6-6 6" /></>,
   activity: <><path d="M3 12h4l3-8 4 16 3-8h4" /></>,
+  shield: <><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></>,
+  heart: <><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" /></>,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>,
+  phone: <><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></>,
+  refresh: <><path d="M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4" /><path d="M20 4v5h-5M4 20v-5h5" /></>,
   ticket: <><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4v0a2 2 0 0 0 0-4V6H3z" /><path d="M14 6v12" strokeDasharray="2 2" /></>,
 }
 
@@ -92,7 +97,7 @@ export function ClinicScene() {
 export function Ticket({ label, doctor, time }) {
   return (
     <div className="ticket">
-      <p className="ticket-brand"><Logo size={22} /> Clinic Queue</p>
+      <p className="ticket-brand"><Logo size={22} /> Carewell</p>
       <p className="ticket-l">Your queue number</p>
       <p className="issued">{label}</p>
       <div className="cut" aria-hidden="true" />
