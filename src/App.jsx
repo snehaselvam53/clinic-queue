@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
+import Login from './Login.jsx'
 import Landing from './Landing.jsx'
 import Desk from './Desk.jsx'
 import Doctor from './Doctor.jsx'
@@ -49,7 +50,7 @@ function Staff() {
   const signOut = () => supabase.auth.signOut()
 
   if (!ready) return <p className="page">Loading…</p>
-  if (!session) return <Landing />
+  if (!session) return <Login />
   if (role === null) return <p className="page">Loading…</p>
 
   if (role === 'desk') return <Desk email={session.user.email} onSignOut={signOut} />
@@ -62,7 +63,10 @@ function Staff() {
   )
 }
 
-// /display is public (no sign-in); everything else is for signed-in staff.
+// /display and the home page are public. /login is for staff: it shows the sign-in page, or the dashboard once signed in.
 export default function App() {
-  return window.location.pathname.startsWith('/display') ? <Display /> : <Staff />
+  const path = window.location.pathname
+  if (path.startsWith('/display')) return <Display />
+  if (path === '/login' || path.startsWith('/login/')) return <Staff />
+  return <Landing />
 }
