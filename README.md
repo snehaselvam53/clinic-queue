@@ -22,7 +22,8 @@ Stack: React (Vite), Supabase (PostgreSQL, sign-in, row-level security), Vercel.
 
 ## Screens
 
-- `/` landing and sign-in. Anyone can see the live waiting-room board (numbers only); staff sign in on the right.
+- `/` public home page (Carewell). Anyone can see the live queue (numbers only).
+- `/login` staff sign-in with a photo panel. Once signed in it shows the front desk or doctor dashboard.
 - Front desk dashboard: counts, each doctor's queue, patients registered per hour, recent activity. Register a patient (the database issues the queue number) and print a token. Search and filter today's patients.
 - Doctor dashboard: Now seeing, Call next, Done, average consultation and wait, up-next list, today's patients. A doctor sees only their own queue.
 - `/display`: full-screen public waiting-room screen. Numbers only, updates every 3 seconds, English and Tamil.
